@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapMyMood - UI Kit</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .uikit-section { margin-bottom: 80px; width: 100%; max-width: 1000px; }
+        .uikit-title { border-bottom: 2px solid var(--platinum); padding-bottom: 10px; margin-bottom: 30px; color: var(--copper); text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
+        
+        /* Кольори */
+        .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+        .color-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--platinum); }
+        .color-swatch { height: 100px; width: 100%; }
+        .color-info { padding: 15px; font-size: 14px; background: white; }
+        .color-name { font-weight: bold; display: block; }
+
+        /* Типографіка */
+        .type-sample { margin-bottom: 20px; }
+        .type-label { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 5px; }
+
+        /* Компоненти */
+        .comp-row { display: flex; gap: 30px; align-items: center; flex-wrap: wrap; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html" class="logo">📍 MapMyMood Design System</a>
+        <div class="nav-links">
+            <span style="color: var(--text-muted)">v1.0 MVP (Sprint 1)</span>
+        </div>
+    </div>
+
+    <div class="page-content">
+        
+        <section class="uikit-section">
+            <h3 class="uikit-title">Кольорова палітра (Brand Colors)</h3>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #AF7A38;"></div>
+                    <div class="color-info"><span class="color-name">Copper</span>#AF7A38</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #E6CEA1;"></div>
+                    <div class="color-info"><span class="color-name">Wheat</span>#E6CEA1</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #BDC6C7;"></div>
+                    <div class="color-info"><span class="color-name">Silver Sand</span>#BDC6C7</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #2F3E46;"></div>
+                    <div class="color-info"><span class="color-name">Dark Slate</span>#2F3E46</div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #EAEAEA;"></div>
+                    <div class="color-info"><span class="color-name">Platinum</span>#EAEAEA</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="uikit-section">
+            <h3 class="uikit-title">Типографіка (Segoe UI)</h3>
+            <div class="type-sample">
+                <span class="type-label">Heading 1 (Hero) - 56px Bold</span>
+                <h1>Знайди свою ідеальну подорож</h1>
+            </div>
+            <div class="type-sample">
+                <span class="type-label">Heading 2 (Sections) - 42px Bold</span>
+                <h2>Рекомендовані подорожі</h2>
+            </div>
+            <div class="type-sample">
+                <span class="type-label">Body Text - 18px Regular</span>
+                <p>Ваш результат тесту показав, що зараз ви потребуєте естетичного відпочинку та спокою.</p>
+            </div>
+        </section>
+
+        <section class="uikit-section">
+            <h3 class="uikit-title">Кнопки та інтерактивні елементи</h3>
+            <div class="comp-row">
+                <div>
+                    <span class="type-label">Primary Button</span>
+                    <button class="btn btn-primary">Забронювати тур</button>
+                </div>
+                <div>
+                    <span class="type-label">Secondary Button</span>
+                    <button class="btn">Реєстрація</button>
+                </div>
+                <div>
+                    <span class="type-label">Match Badge</span>
+                    <div style="position: relative; display: inline-block; width: 100px; height: 40px;">
+                        <div class="match-badge" style="top: 0; right: 0;">98% Match</div>
+                    </div>
+                </div>
+            </div>
+            <p class="type-label" style="margin-top: 10px;">* Всі кнопки мають анімацію hover: scale(1.05) та rotate(2deg).</p>
+        </section>
+
+        <section class="uikit-section">
+            <h3 class="uikit-title">Картки та контейнери</h3>
+            <div class="comp-row">
+                <div class="dashboard-card" style="width: 250px; min-height: 80px;">📝 Приклад Картки</div>
+                <div class="ai-assistant-fab" style="position: static;">🤖</div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

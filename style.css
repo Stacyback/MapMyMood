@@ -1,0 +1,593 @@
+/* ========================================= */
+/* --- КОЛЬОРОВА ПАЛІТРА (TRAVEL) --- */
+/* ========================================= */
+:root {
+    --platinum: #EAEAEA;
+    --silver-sand: #BDC6C7;
+    --wheat: #E6CEA1;
+    --light-beige: #CCA770;
+    --copper: #AF7A38;
+    --bg-page: #FFFFFF; 
+    --text-dark: #2F3E46; 
+    --text-muted: #7A8B94;
+}
+
+/* ========================================= */
+/* --- БАЗОВІ НАЛАШТУВАННЯ --- */
+/* ========================================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    margin: 0; 
+    padding: 0;
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh;
+}
+
+/* ========================================= */
+/* --- НАВІГАЦІЯ (ШАПКА) --- */
+/* ========================================= */
+.navbar {
+    padding: 25px 8%; 
+    display: flex; 
+    justify-content: space-between;
+    align-items: center; 
+    background-color: #ffffff; 
+    border-bottom: 1px solid var(--platinum);
+    box-sizing: border-box;
+    width: 100%;
+}
+.logo { 
+    font-size: 26px; 
+    font-weight: 800; 
+    color: var(--copper); 
+    text-decoration: none; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+.nav-links { display: flex; gap: 40px; }
+.nav-links a { 
+    text-decoration: none; 
+    color: var(--text-dark); 
+    font-weight: 600; 
+    font-size: 18px;
+    transition: color 0.2s; 
+}
+.nav-links a:hover { color: var(--copper); }
+
+/* ========================================= */
+/* --- КНОПКИ --- */
+/* ========================================= */
+.btn {
+    background-color: #ffffff; 
+    border: 2px solid var(--copper); 
+    color: var(--copper);
+    padding: 15px 40px; 
+    border-radius: 50px; 
+    font-size: 18px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    transition: all 0.3s; 
+    text-decoration: none; 
+    display: inline-block;
+    box-sizing: border-box;
+    text-align: center;
+}
+.btn:hover { background-color: #FCF8F3; }
+
+.btn-primary { 
+    background-color: var(--copper); 
+    color: #ffffff; 
+    border: 2px solid var(--copper); 
+}
+.btn-primary:hover { 
+    background-color: #9A6A2E; 
+    border-color: #9A6A2E; 
+    color: #ffffff; 
+}
+.answers-grid .btn:hover {
+    transform: rotate(2deg) scale(1.05);
+    box-shadow: 0 10px 20px rgba(175, 122, 56, 0.2);
+}
+
+/* Додай це у розділ КНОПКИ */
+.btn-primary:hover { 
+    background-color: #9A6A2E; 
+    border-color: #9A6A2E; 
+    color: #ffffff;
+    /* Анімація як у тесті */
+    transform: rotate(2deg) scale(1.05);
+    box-shadow: 0 10px 20px rgba(175, 122, 56, 0.2);
+}
+
+/* Стиль для Match Badge (для сторінки рекомендацій) [cite: 82] */
+.match-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--copper);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 5;
+}
+
+/* Кнопка AI Асистента (таск MMM-017) [cite: 123, 646] */
+.ai-assistant-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--copper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 10px 25px rgba(175, 122, 56, 0.4);
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.3s;
+}
+.ai-assistant-fab:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* ========================================= */
+/* --- ОСНОВНИЙ КОНТЕНТ СТОРІНОК --- */
+/* ========================================= */
+.page-content { 
+    padding: 40px 5%; /* Зменшили верхній відступ зі 100px до 40px */
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    flex: 1;
+}
+
+/* 1. Головна сторінка (Hero) */
+.hero { 
+    text-align: center; 
+    max-width: 800px; 
+    width: 100%; 
+    margin-top: 40px; /* Додали цей рядок, щоб головна сторінка не "злиплася" з меню */
+}
+
+.hero h1 { 
+    font-size: 56px; 
+    color: var(--text-dark); 
+    margin: 0 0 25px 0; 
+    line-height: 1.2;
+    font-weight: 800;
+}
+.hero p { 
+    font-size: 20px; 
+    color: var(--text-muted); 
+    margin-bottom: 50px; 
+    line-height: 1.6; 
+}
+.hero-buttons { display: flex; gap: 20px; justify-content: center; }
+
+/* 2. Сторінка тесту */
+.quiz-container { max-width: 800px; width: 100%; text-align: center; }
+.question-box { background-color: #FCF8F3; border: 2px dashed var(--silver-sand); border-radius: 16px; padding: 60px 40px; font-size: 28px; font-weight: bold; color: var(--text-dark); margin-bottom: 40px; }
+.answers-grid { display: flex; gap: 20px; justify-content: center; }
+.answers-grid .btn { flex: 1; padding: 20px; }
+
+/* 3. Картки подорожей (Рекомендації) */
+.trips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; width: 100%; max-width: 1200px; }
+.trip-card { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--platinum); transition: transform 0.2s; display: flex; flex-direction: column;}
+.trip-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+.card-img { width: 100%; height: 250px; object-fit: cover; display: block; }
+.card-body { padding: 25px; display: flex; flex-direction: column; flex: 1; }
+.card-body h3 { margin-top: 0; color: var(--text-dark); font-size: 22px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 20px; }
+.heart-icon { color: var(--copper); font-size: 28px; cursor: pointer; transition: transform 0.2s; }
+.heart-icon:hover { transform: scale(1.1); }
+
+.trip-card {
+    background: rgba(255, 255, 255, 0.7); /* Напівпрозорий білий */
+    backdrop-filter: blur(10px); /* Розмиття фону за карткою */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+    /* Індикатор відсотка збігу */
+.match-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--copper);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 5;
+}
+
+/* ========================================= */
+/* --- 4. ДЕТАЛІ ПОДОРОЖІ (Sidebar Layout) --- */
+/* ========================================= */
+.detail-layout { 
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr; /* Фото зліва ширше, план справа вужчий */
+    gap: 40px; 
+    width: 100%; 
+    max-width: 1200px;
+    align-items: start; /* Щоб блоки не розтягувалися по висоті один одного */
+}
+
+/* Ліва частина: Фото + Опис під ним */
+.detail-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.detail-img { 
+    width: 100%;
+    height: 450px;
+    object-fit: cover; 
+    border-radius: 16px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08); 
+}
+
+/* Права частина: План на день (Sidebar) */
+.detail-sidebar {
+    background-color: #FDFBF9;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid var(--platinum);
+    position: sticky; /* План буде "їхати" за екраном при скролі */
+    top: 20px;
+}
+
+.detail-sidebar h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 22px;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Стилізація самого таймлайну */
+.itinerary-timeline {
+    border-left: 2px solid var(--wheat);
+    padding-left: 20px;
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--copper);
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.timeline-time {
+    font-weight: bold;
+    color: var(--copper);
+    font-size: 14px;
+    display: block;
+}
+
+.timeline-item p {
+    margin: 5px 0 0 0;
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
+/* Адаптивність для телефонів */
+@media screen and (max-width: 850px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+    .detail-sidebar {
+        position: static;
+    }
+}
+
+/* 5. Мій профіль */
+.profile-layout { 
+    display: flex; 
+    flex-direction: row; 
+    align-items: center; 
+    gap: 60px; 
+    width: 100%; 
+    max-width: 1200px; 
+}
+.profile-sidebar { 
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center; 
+    border-right: 1px solid var(--platinum); 
+    padding-right: 50px; 
+}
+.avatar-large { width: 150px; height: 150px; background-color: #FCF8F3; border-radius: 50%; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; font-size: 60px; color: var(--copper); }
+.profile-main { flex: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.dashboard-card { background: #ffffff; border: 2px solid var(--platinum); border-radius: 16px; padding: 40px 30px; text-align: center; font-weight: bold; font-size: 18px; color: var(--text-dark); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; text-decoration: none;}
+.dashboard-card:hover { transform: translateY(-5px); border-color: var(--light-beige); box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
+
+/* ========================================================= */
+/* --- АДАПТИВНІСТЬ (ДЛЯ ПЛАНШЕТІВ ТА ТЕЛЕФОНІВ) --- */
+/* ========================================================= */
+
+/* 1. Планшети (до 1024px) */
+@media screen and (max-width: 1024px) {
+    .trips-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .detail-layout, .profile-layout { 
+        gap: 30px; 
+    }
+    .hero h1 { 
+        font-size: 48px; 
+    }
+}
+
+/* 2. Смартфони та портретні планшети (до 768px) */
+@media screen and (max-width: 768px) {
+    /* Навігація */
+    .navbar { 
+        flex-direction: column; 
+        gap: 20px; 
+        padding: 20px 5%; 
+    }
+    
+    /* Головна сторінка */
+    .page-content { padding: 50px 5%; }
+    .hero h1 { font-size: 38px; }
+    .hero p { font-size: 16px; }
+    .hero-buttons { 
+        flex-direction: column; 
+        align-items: center; 
+        width: 100%; 
+        max-width: 300px; 
+        margin: 0 auto; 
+    }
+    .hero-buttons .btn { width: 100%; }
+
+    /* Тест */
+    .answers-grid { flex-direction: column; }
+    .question-box { font-size: 22px; padding: 40px 20px; }
+
+    /* Картки подорожей (по одній в ряд) */
+    .trips-grid { 
+        grid-template-columns: 1fr; 
+        gap: 30px;
+    }
+
+    /* Деталі подорожі */
+    .detail-layout { flex-direction: column; }
+    .detail-img { height: 300px; }
+    .detail-info h2 { font-size: 32px; }
+
+    /* Профіль */
+    .profile-layout { 
+        flex-direction: column; 
+        gap: 30px; 
+        align-items: stretch; /* Змушує контент розтягнутися на всю ширину екрана */
+    }
+    .profile-sidebar { 
+        width: 100%; /* Задаємо ширину 100% */
+        border-right: none; 
+        border-bottom: 1px solid var(--platinum); 
+        padding-right: 0; 
+        padding-bottom: 30px; 
+        box-sizing: border-box;
+    }
+    .profile-main {
+        width: 100%; /* Задаємо ширину 100% для кнопок меню */
+        box-sizing: border-box;
+    }
+}
+
+/* 3. Маленькі смартфони (до 480px) */
+@media screen and (max-width: 480px) {
+    .hero h1 { font-size: 32px; }
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 16px; }
+    
+    /* Меню профілю в один стовпчик */
+    .profile-main { grid-template-columns: 1fr; }
+    
+    .detail-img { height: 250px; }
+}
+
+/* Вертикальний таймлайн маршруту */
+.itinerary-timeline {
+    margin-top: 30px;
+    border-left: 2px solid var(--wheat);
+    padding-left: 25px;
+    position: relative;
+    width: 100%;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -33px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background-color: var(--copper);
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.timeline-time {
+    font-weight: bold;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Прогрес-бари для бюджету */
+.budget-bar-container {
+    width: 100%;
+    background-color: var(--platinum);
+    border-radius: 10px;
+    height: 10px;
+    margin: 10px 0 20px 0;
+}
+
+.budget-bar-fill {
+    height: 100%;
+    background-color: var(--copper);
+    border-radius: 10px;
+}
+
+/* Кнопка AI Асистента */
+.ai-assistant-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--copper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 10px 25px rgba(175, 122, 56, 0.4);
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.3s;
+}
+
+.ai-assistant-fab:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Ефект скелетного завантаження для карток */
+@keyframes shimmer {
+    0% { background-position: -468px 0; }
+    100% { background-position: 468px 0; }
+}
+
+.skeleton {
+    background: #f6f7f8;
+    background-image: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+    background-repeat: no-repeat;
+    background-size: 800px 104px;
+    animation: shimmer 1s linear infinite;
+}
+
+/* Контейнер детальної сторінки */
+.detail-layout { 
+    display: grid;
+    grid-template-columns: 1fr 350px; /* Фото/опис займають вільне місце, План — рівно 350 пікселів */
+    gap: 40px; 
+    width: 100%; 
+    max-width: 1200px;
+    align-items: start;
+}
+
+/* Лівий блок (Фото + Текст) */
+.detail-main-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-img { 
+    width: 100%;
+    height: 450px;
+    object-fit: cover; 
+    border-radius: 16px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08); 
+}
+
+.detail-info {
+    text-align: left;
+    width: 100%;
+}
+
+.detail-info h2 {
+    font-size: 36px;
+    margin: 10px 0 20px 0;
+}
+
+/* Правий блок (План на день) */
+.detail-sidebar {
+    background-color: #FDFBF9;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--platinum);
+}
+
+.detail-sidebar h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--copper);
+}
+
+/* Стиль таймлайну */
+.itinerary-timeline {
+    border-left: 2px solid var(--wheat);
+    padding-left: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--copper);
+    border-radius: 50%;
+}
+
+.timeline-time {
+    font-weight: bold;
+    color: var(--copper);
+    font-size: 13px;
+    display: block;
+}
+
+.timeline-item p {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+}
+
+/* Мобільна адаптація */
+@media screen and (max-width: 900px) {
+    .detail-layout {
+        grid-template-columns: 1fr; /* На телефонах все в одну колонку */
+    }
+}
